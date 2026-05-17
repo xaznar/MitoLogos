@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del Mito al Logos — Una Transición del Pensamiento Griego</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #0f0f1a;
+  --bg3: #13131f;
+  --surface: #1a1a2e;
+  --surface2: #1f1f35;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --gold: #c9a84c;
+  --gold2: #e8c97a;
+  --amber: #d4763b;
+  --stone: #7a7a8c;
+  --text: #e8e6e0;
+  --text2: #a8a6a0;
+  --text3: #6a6870;
+  --accent: #5b6af0;
+  --accent2: #8491ff;
+  --green: #4a9e7a;
+  --red: #c45454;
+  --radius: 12px;
+  --radius2: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── PROGRESS BAR ─── */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--amber));
+  z-index: 1000; width: 0%; transition: width 0.1s linear;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 2rem;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-brand {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex; gap: 0.25rem; list-style: none;
+}
+.nav-links a {
+  color: var(--text2); text-decoration: none;
+  font-size: 0.8rem; padding: 0.4rem 0.75rem;
+  border-radius: 6px; transition: all 0.2s;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--text); background: var(--surface); }
+@media(max-width:768px){ .nav-links { display: none; } }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 7rem 2rem 5rem;
+  position: relative; overflow: hidden;
+}
+#hero-canvas {
+  position: absolute; inset: 0; opacity: 0.35;
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.2em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 1.5rem; opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 900; line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-title em { font-style: italic; color: var(--gold2); }
+.hero-divider {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto; opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--text2); max-width: 620px;
+  font-weight: 300; opacity: 0;
+  animation: fadeUp 0.8s 0.9s forwards;
+}
+.hero-quote {
+  margin-top: 3rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  color: var(--stone);
+  max-width: 500px;
+  border-left: 2px solid var(--gold);
+  padding-left: 1.25rem;
+  text-align: left;
+  opacity: 0; animation: fadeUp 0.8s 1.1s forwards;
+}
+.hero-scroll {
+  margin-top: 4rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0; animation: fadeUp 0.8s 1.4s forwards;
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: pulse 2s infinite;
+}
+.scroll-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--stone); text-transform: uppercase;
+}
+
+/* ─── SECTIONS ─── */
+section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.2em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-desc {
+  color: var(--text2); max-width: 600px;
+  font-size: 1rem; font-weight: 300;
+  margin-bottom: 3rem; line-height: 1.8;
+}
+.full-width { max-width: 100%; padding-left: 2rem; padding-right: 2rem; }
+
+/* ─── MAPA CONCEPTUAL ─── */
+#mapa { background: var(--bg2); }
+#mapa .inner { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+#concept-map {
+  width: 100%; height: 520px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  background: var(--bg3);
+  position: relative; overflow: hidden;
+}
+#concept-map svg { width: 100%; height: 100%; }
+
+.map-tooltip {
+  position: absolute;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  color: var(--text);
+  max-width: 220px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 10;
+  line-height: 1.5;
+}
+.map-tooltip strong { color: var(--gold2); display: block; margin-bottom: 0.25rem; }
+
+/* ─── CONSENSOS ─── */
+.consensus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.consensus-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 1.75rem;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.consensus-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--amber));
+  opacity: 0; transition: opacity 0.3s;
+}
+.consensus-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.consensus-card:hover::before { opacity: 1; }
+.card-icon {
+  width: 40px; height: 40px;
+  background: rgba(201,168,76,0.1);
+  border-radius: 10px; display: flex;
+  align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 0.5rem; color: var(--text);
+}
+.card-text {
+  font-size: 0.88rem; color: var(--text2);
+  line-height: 1.7;
+}
+.card-cite {
+  margin-top: 1rem; padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 0.82rem;
+  color: var(--gold); line-height: 1.5;
+}
+
+/* ─── DEBATES ─── */
+#debates { background: var(--bg2); }
+#debates .inner { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+.debate-container { display: flex; flex-direction: column; gap: 2rem; }
+.debate-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  overflow: hidden;
+}
+.debate-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer; display: flex;
+  align-items: center; justify-content: space-between;
+  transition: background 0.2s;
+}
+.debate-header:hover { background: var(--surface); }
+.debate-header-left { display: flex; align-items: center; gap: 1rem; }
+.debate-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem; color: var(--gold);
+  background: rgba(201,168,76,0.1);
+  padding: 0.2rem 0.6rem; border-radius: 4px;
+}
+.debate-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+}
+.debate-chevron {
+  color: var(--stone); font-size: 1rem;
+  transition: transform 0.3s;
+}
+.debate-body {
+  display: none; padding: 2rem;
+}
+.debate-body.open { display: block; }
+.debate-chevron.open { transform: rotate(180deg); }
+.debate-what {
+  font-size: 0.9rem; color: var(--text2);
+  margin-bottom: 1.5rem; line-height: 1.8;
+}
+.debate-columns {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-bottom: 1.5rem;
+}
+@media(max-width:600px){ .debate-columns { grid-template-columns: 1fr; } }
+.debate-col {
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.debate-col.a { background: rgba(90,106,240,0.08); border: 1px solid rgba(90,106,240,0.2); }
+.debate-col.b { background: rgba(212,118,59,0.08); border: 1px solid rgba(212,118,59,0.2); }
+.debate-col-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.debate-col.a .debate-col-label { color: var(--accent2); }
+.debate-col.b .debate-col-label { color: var(--amber); }
+.debate-col-content { font-size: 0.88rem; color: var(--text2); line-height: 1.7; }
+.debate-meta {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  font-size: 0.82rem; color: var(--text3);
+}
+.debate-tag {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.2rem 0.6rem;
+  color: var(--text2);
+}
+
+/* ─── ESCUELAS ─── */
+.schools-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+.school-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 2rem; position: relative; overflow: hidden;
+}
+.school-accent {
+  position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+}
+.school-card:nth-child(1) .school-accent { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+.school-card:nth-child(2) .school-accent { background: linear-gradient(180deg, var(--gold), var(--amber)); }
+.school-card:nth-child(3) .school-accent { background: linear-gradient(180deg, var(--green), #2d7a5a); }
+.school-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  margin-bottom: 0.25rem; padding-left: 0.75rem;
+}
+.school-subtitle {
+  font-size: 0.8rem; color: var(--stone);
+  padding-left: 0.75rem; margin-bottom: 1.25rem;
+  font-family: 'DM Mono', monospace;
+}
+.school-authors {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  padding-left: 0.75rem; margin-bottom: 1rem;
+}
+.author-chip {
+  font-size: 0.75rem; padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text2);
+}
+.school-idea {
+  font-size: 0.88rem; color: var(--text2); line-height: 1.7;
+  padding-left: 0.75rem; margin-bottom: 1rem;
+}
+.school-critique {
+  background: var(--bg3); border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem; color: var(--text3);
+  line-height: 1.6;
+}
+.school-critique strong { color: var(--text2); }
+
+/* ─── TIMELINE ─── */
+#timeline { background: var(--bg2); }
+#timeline .inner { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+.timeline-track { position: relative; padding: 2rem 0; }
+.timeline-line {
+  position: absolute; left: 140px; top: 0; bottom: 0;
+  width: 1px; background: linear-gradient(180deg, transparent, var(--gold), var(--amber), var(--accent), transparent);
+}
+@media(max-width:600px){ .timeline-line { left: 20px; } }
+.timeline-item {
+  display: flex; align-items: flex-start;
+  gap: 2rem; margin-bottom: 3rem; opacity: 0;
+  transition: opacity 0.5s, transform 0.5s;
+  transform: translateX(-20px);
+}
+.timeline-item.visible { opacity: 1; transform: none; }
+.timeline-era {
+  min-width: 120px; text-align: right;
+  padding-top: 0.25rem;
+}
+@media(max-width:600px){
+  .timeline-era { display: none; }
+  .timeline-line { left: 20px; }
+  .timeline-item { gap: 2.5rem; padding-left: 0.5rem; }
+}
+.timeline-era-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--gold2);
+}
+.timeline-era-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; color: var(--stone);
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+.timeline-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--gold); border: 2px solid var(--bg2);
+  flex-shrink: 0; margin-top: 0.4rem;
+  box-shadow: 0 0 12px rgba(201,168,76,0.5);
+}
+.timeline-content {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 1.5rem;
+  flex: 1;
+}
+.timeline-content-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.timeline-content-text {
+  font-size: 0.88rem; color: var(--text2); line-height: 1.75;
+}
+.timeline-figures {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.timeline-fig {
+  font-size: 0.72rem; font-family: 'DM Mono', monospace;
+  background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
+  color: var(--gold); padding: 0.15rem 0.5rem; border-radius: 4px;
+}
+
+/* ─── TEXTOS EN CONTROVERSIA ─── */
+.controversy-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+.controversy-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 2rem; cursor: pointer;
+  transition: all 0.3s;
+}
+.controversy-card:hover {
+  border-color: rgba(201,168,76,0.4);
+  transform: translateY(-2px);
+}
+.controversy-status {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: rgba(212,118,59,0.1); border: 1px solid rgba(212,118,59,0.25);
+  color: var(--amber); font-size: 0.7rem;
+  font-family: 'DM Mono', monospace; letter-spacing: 0.1em;
+  padding: 0.2rem 0.6rem; border-radius: 100px;
+  margin-bottom: 1rem; text-transform: uppercase;
+}
+.controversy-status::before {
+  content: ''; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--amber);
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.controversy-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.controversy-fragment {
+  background: var(--bg3); border-left: 3px solid var(--gold);
+  padding: 0.75rem 1rem; border-radius: 0 8px 8px 0;
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 0.9rem;
+  color: var(--text2); line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.controversy-problem {
+  font-size: 0.86rem; color: var(--text2); line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.controversy-impact {
+  font-size: 0.8rem; color: var(--text3); line-height: 1.6;
+  border-top: 1px solid var(--border); padding-top: 0.75rem;
+}
+.controversy-impact strong { color: var(--gold); }
+
+/* ─── MALAS INTERPRETACIONES ─── */
+#myths { background: var(--bg2); }
+#myths .inner { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+.myths-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+.myth-card {
+  border-radius: var(--radius2); overflow: hidden;
+  border: 1px solid var(--border);
+}
+.myth-wrong {
+  background: rgba(196,84,84,0.07);
+  border-bottom: 1px solid rgba(196,84,84,0.2);
+  padding: 1.25rem 1.5rem;
+}
+.myth-right {
+  background: rgba(74,158,122,0.07);
+  padding: 1.25rem 1.5rem;
+}
+.myth-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.myth-wrong .myth-label { color: var(--red); }
+.myth-right .myth-label { color: var(--green); }
+.myth-text {
+  font-size: 0.9rem; line-height: 1.7;
+}
+.myth-wrong .myth-text { color: rgba(232,230,224,0.6); }
+.myth-right .myth-text { color: var(--text); }
+
+/* ─── AUTORES ─── */
+.authors-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+.author-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 2rem; text-align: center;
+  transition: all 0.3s; cursor: default;
+}
+.author-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.author-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%; margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 700;
+  border: 2px solid var(--border2);
+}
+.author-card:nth-child(1) .author-avatar { background: rgba(90,106,240,0.15); color: var(--accent2); }
+.author-card:nth-child(2) .author-avatar { background: rgba(201,168,76,0.15); color: var(--gold2); }
+.author-card:nth-child(3) .author-avatar { background: rgba(212,118,59,0.15); color: var(--amber); }
+.author-card:nth-child(4) .author-avatar { background: rgba(74,158,122,0.15); color: var(--green); }
+.author-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+.author-dates {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem; color: var(--stone);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.06em;
+}
+.author-role {
+  font-size: 0.78rem; color: var(--gold);
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 0.2rem 0.75rem; border-radius: 100px;
+  display: inline-block; margin-bottom: 1rem;
+}
+.author-bio {
+  font-size: 0.86rem; color: var(--text2);
+  line-height: 1.7; margin-bottom: 1rem;
+}
+.author-contribution {
+  font-size: 0.8rem; color: var(--text3);
+  border-top: 1px solid var(--border); padding-top: 0.75rem;
+  line-height: 1.6;
+}
+.author-contribution strong { color: var(--text2); }
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center; padding: 4rem 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--text3); font-size: 0.82rem;
+}
+footer strong { color: var(--gold); font-family: 'Playfair Display', serif; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse {
+  0%,100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─── TABS ─── */
+.tab-bar {
+  display: flex; gap: 0.25rem; margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto; padding-bottom: 0;
+}
+.tab-btn {
+  background: none; border: none; cursor: pointer;
+  padding: 0.6rem 1.25rem; color: var(--text3);
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+  margin-bottom: -1px;
+}
+.tab-btn.active {
+  color: var(--gold); border-bottom-color: var(--gold);
+}
+.tab-btn:hover:not(.active) { color: var(--text2); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ─── SEPARATOR ─── */
+.sep {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+  margin: 0;
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <span class="nav-brand">Μῦθος → Λόγος</span>
+  <ul class="nav-links">
+    <li><a href="#mapa">Mapa</a></li>
+    <li><a href="#consensos">Consensos</a></li>
+    <li><a href="#debates">Debates</a></li>
+    <li><a href="#escuelas">Escuelas</a></li>
+    <li><a href="#timeline">Historia</a></li>
+    <li><a href="#controversia">Controversias</a></li>
+    <li><a href="#autores">Autores</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <p class="hero-eyebrow">Historiografía · Filosofía Antigua · Pensamiento Griego</p>
+  <h1 class="hero-title">Del <em>Mito</em><br>al <em>Logos</em></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-subtitle">Una exploración de la transición más estudiada y debatida de la historia del pensamiento occidental — no como ruptura, sino como reestructuración.</p>
+  <blockquote class="hero-quote">
+    «No hubo un momento en que la razón tomó el relevo del mito. Hubo siglos en que ambos coexistieron, se alimentaron mutuamente, y se transformaron.»
+  </blockquote>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Explorar</span>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════ MAPA CONCEPTUAL ═══════════════════════════ -->
+<div id="mapa">
+<div class="inner">
+  <p class="section-label">02 — Mapa Conceptual</p>
+  <h2 class="section-title">Las ideas y sus conexiones</h2>
+  <p class="section-desc">Explora la red de conceptos, pensadores y corrientes que definen el debate. Pasa el cursor sobre cada nodo para descubrir su significado.</p>
+
+  <div id="concept-map">
+    <svg id="map-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="map-tooltip" id="map-tooltip"></div>
+  </div>
+</div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════ CONSENSOS ═══════════════════════════ -->
+<section id="consensos" class="reveal">
+  <p class="section-label">03 — Consensos Académicos</p>
+  <h2 class="section-title">Lo que la mayoría acepta</h2>
+  <p class="section-desc">A pesar de los debates, existen puntos de acuerdo sólidos entre los especialistas que forman la base del campo.</p>
+
+  <div class="consensus-grid">
+    <div class="consensus-card reveal">
+      <div class="card-icon">⟳</div>
+      <h3 class="card-title">Proceso gradual, no ruptura</h3>
+      <p class="card-text">El surgimiento de la filosofía no fue un evento súbito. Fue un proceso lento donde la racionalidad emergió de estructuras míticas previas, sin eliminarlas.</p>
+      <p class="card-cite">«La filosofía no sustituyó al mito de forma radical; ambos convivieron y se alimentaron mutuamente durante siglos.»</p>
+    </div>
+    <div class="consensus-card reveal">
+      <div class="card-icon">⊕</div>
+      <h3 class="card-title">Racionalización de lo divino</h3>
+      <p class="card-text">La filosofía jonia desacraliza progresivamente el universo. La unidad que el mito buscaba en los dioses se traslada a principios materiales o abstractos: el <em>arché</em>.</p>
+      <p class="card-cite">«El agua de Tales no es H₂O; es la misma unidad que el mito buscaba, expresada en nuevo idioma.»</p>
+    </div>
+    <div class="consensus-card reveal">
+      <div class="card-icon">◎</div>
+      <h3 class="card-title">La <em>polis</em> como catalizador</h3>
+      <p class="card-text">El surgimiento de la ciudad-estado, la democracia y el derecho escrito crearon el espacio social para la argumentación pública y el pensamiento autónomo.</p>
+      <p class="card-cite">Vernant relaciona directamente el logos con la ley escrita y la organización de la polis.</p>
+    </div>
+    <div class="consensus-card reveal">
+      <div class="card-icon">⟡</div>
+      <h3 class="card-title">Oriente como influencia real</h3>
+      <p class="card-text">El contacto comercial con Babilonia, Egipto e Irán en Jonia fue un catalizador esencial. Los estudios modernos rechazan el aislacionismo del «milagro griego».</p>
+      <p class="card-cite">Las cosmogonías babilonias e iranias dejaron huellas reconocibles en el pensamiento presocrático.</p>
+    </div>
+    <div class="consensus-card reveal">
+      <div class="card-icon">≈</div>
+      <h3 class="card-title">Continuidad de términos míticos</h3>
+      <p class="card-text">Conceptos como <em>Dike</em> (justicia cósmica) y <em>Moira</em> (destino) persisten en Anaximandro y Heráclito, evidenciando que el nuevo lenguaje racional porta el ADN del mito.</p>
+      <p class="card-cite">El uso del verso épico por Parménides y Empédocles es una huella formal de esa continuidad.</p>
+    </div>
+    <div class="consensus-card reveal">
+      <div class="card-icon">∞</div>
+      <h3 class="card-title">Los presocráticos como «centauros»</h3>
+      <p class="card-text">Los expertos contemporáneos coinciden en que los filósofos presocráticos son figuras híbridas donde física y mística coexisten, sin que sea anacrónico llamarles solo «científicos» o solo «teólogos».</p>
+      <p class="card-cite">«Centauros filosóficos donde convivían la física y la mística» — visión académica actual.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════ DEBATES ═══════════════════════════ -->
+<div id="debates">
+<div class="inner">
+  <p class="section-label">04 — Grandes Debates</p>
+  <h2 class="section-title">Las disputas activas</h2>
+  <p class="section-desc">Zonas donde los especialistas no han llegado a acuerdo y donde la investigación sigue abierta.</p>
+
+  <div class="debate-container">
+
+    <div class="debate-card reveal">
+      <div class="debate-header" onclick="toggleDebate(this)">
+        <div class="debate-header-left">
+          <span class="debate-num">01</span>
+          <h3 class="debate-title">¿Originalidad griega o deuda con Oriente?</h3>
+        </div>
+        <span class="debate-chevron">▾</span>
+      </div>
+      <div class="debate-body">
+        <p class="debate-what">¿Fue la filosofía griega un «milagro» autónomo de la mente occidental, o fue el resultado de una síntesis creativa de influencias orientales previas? Esta pregunta define dos tradiciones interpretativas en tensión permanente.</p>
+        <div class="debate-columns">
+          <div class="debate-col a">
+            <p class="debate-col-label">Postura A — Originalidad griega</p>
+            <p class="debate-col-content">Burnet y Zeller (s. XIX) sostenían que la filosofía fue una creación ex nihilo del genio griego. Los mitos orientales nunca alcanzaron el nivel de abstracción conceptual de los presocráticos.</p>
+          </div>
+          <div class="debate-col b">
+            <p class="debate-col-label">Postura B — Influencia oriental</p>
+            <p class="debate-col-content">Estudios modernos (s. XX–XXI) documentan la deuda con cosmogonías babilonias, egipcias e iranias. El contacto comercial jonio hace imposible el aislamiento intelectual.</p>
+          </div>
+        </div>
+        <div class="debate-meta">
+          <span class="debate-tag">Evidencias: textos cuneiformes</span>
+          <span class="debate-tag">Consecuencia: ¿qué es «filosofía»?</span>
+          <span class="debate-tag">Abierto en s. XXI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="debate-card reveal">
+      <div class="debate-header" onclick="toggleDebate(this)">
+        <div class="debate-header-left">
+          <span class="debate-num">02</span>
+          <h3 class="debate-title">¿Qué significa el <em>logos</em> en Heráclito?</h3>
+        </div>
+        <span class="debate-chevron">▾</span>
+      </div>
+      <div class="debate-body">
+        <p class="debate-what">El término <em>logos</em> en el fragmento 1 de Heráclito es gramaticalmente ambiguo. Dependiendo de la lectura, cambia radicalmente la naturaleza de su filosofía: ¿es una teoría del lenguaje, una ley física o una estructura matemática del cosmos?</p>
+        <div class="debate-columns">
+          <div class="debate-col a">
+            <p class="debate-col-label">Postura A — Ley cósmica</p>
+            <p class="debate-col-content">El <em>logos</em> heracliteo sería una razón universal que governa el flujo de todas las cosas. La contradicción y el cambio son formas de esta ley subyacente, no caos.</p>
+          </div>
+          <div class="debate-col b">
+            <p class="debate-col-label">Postura B — Discurso humano</p>
+            <p class="debate-col-content">Otros intérpretes leen el <em>logos</em> como el discurso filosófico del propio Heráclito, no una entidad metafísica. El problema sería la incomprensión de sus contemporáneos.</p>
+          </div>
+        </div>
+        <div class="debate-meta">
+          <span class="debate-tag">Evidencias: Frag. DK 22 B1</span>
+          <span class="debate-tag">Ambigüedad gramatical griega</span>
+          <span class="debate-tag">Impacto: estoicismo, hermenéutica</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="debate-card reveal">
+      <div class="debate-header" onclick="toggleDebate(this)">
+        <div class="debate-header-left">
+          <span class="debate-num">03</span>
+          <h3 class="debate-title">La «Vía de la Opinión» de Parménides</h3>
+        </div>
+        <span class="debate-chevron">▾</span>
+      </div>
+      <div class="debate-body">
+        <p class="debate-what">El poema de Parménides tiene dos partes: la «Vía de la Verdad» (el Ser es eterno, inmutable) y la «Vía de la Opinión» (descripción del mundo sensible). El problema: ¿por qué describiría el mundo sensible si lo considera ilusorio?</p>
+        <div class="debate-columns">
+          <div class="debate-col a">
+            <p class="debate-col-label">Postura A — Exposición de errores</p>
+            <p class="debate-col-content">La Vía de la Opinión sería solo la descripción de cómo piensan los mortales equivocados. Parménides la expone para criticarla, no para salvarla.</p>
+          </div>
+          <div class="debate-col b">
+            <p class="debate-col-label">Postura B — Intento serio de fenomenología</p>
+            <p class="debate-col-content">Algunos intérpretes ven en la Vía de la Opinión un intento genuino de Parménides por «salvar los fenómenos», reconociendo que el pensamiento humano necesita del mundo sensible.</p>
+          </div>
+        </div>
+        <div class="debate-meta">
+          <span class="debate-tag">Evidencias: DK 28 B8-B19</span>
+          <span class="debate-tag">Impacto: ontología occidental</span>
+          <span class="debate-tag">Relacionado con Platón y Platón</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="debate-card reveal">
+      <div class="debate-header" onclick="toggleDebate(this)">
+        <div class="debate-header-left">
+          <span class="debate-num">04</span>
+          <h3 class="debate-title">¿Es fiable Aristóteles como fuente?</h3>
+        </div>
+        <span class="debate-chevron">▾</span>
+      </div>
+      <div class="debate-body">
+        <p class="debate-what">Aristóteles es la principal fuente sobre los presocráticos, pero los interpreta desde su propio sistema conceptual. ¿Los reproduce con fidelidad o los convierte en «aristotélicos fallidos»?</p>
+        <div class="debate-columns">
+          <div class="debate-col a">
+            <p class="debate-col-label">Postura A — Aristóteles es fiable</p>
+            <p class="debate-col-content">Muchos historiadores usan las doxografías aristotélicas como base fundamental. Tenía acceso directo a textos que ya no existen y su análisis, aunque sistemático, respeta la esencia de las doctrinas.</p>
+          </div>
+          <div class="debate-col b">
+            <p class="debate-col-label">Postura B — Aristóteles deforma (Cherniss)</p>
+            <p class="debate-col-content">Cherniss argumenta que Aristóteles lee a sus predecesores como si anticiparan sus propias categorías (materia, causa eficiente) y los critica por «no haberlas encontrado». Los deforma sistemáticamente.</p>
+          </div>
+        </div>
+        <div class="debate-meta">
+          <span class="debate-tag">Metodológico</span>
+          <span class="debate-tag">Afecta toda la historia de la filosofía</span>
+          <span class="debate-tag">Cherniss vs. tradición</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════ ESCUELAS ═══════════════════════════ -->
+<section id="escuelas" class="reveal">
+  <p class="section-label">05 — Escuelas Interpretativas</p>
+  <h2 class="section-title">Tres maneras de leer la transición</h2>
+  <p class="section-desc">Los especialistas modernos se agrupan en corrientes con métodos, autores y presupuestos propios. Comprender estas diferencias es esencial para navegar la bibliografía.</p>
+
+  <div class="schools-grid">
+    <div class="school-card reveal">
+      <div class="school-accent"></div>
+      <h3 class="school-name">Evolucionista-Continuista</h3>
+      <p class="school-subtitle">El mito como matriz del logos</p>
+      <div class="school-authors">
+        <span class="author-chip">Jaeger</span>
+        <span class="author-chip">Guthrie</span>
+        <span class="author-chip">Cornford</span>
+      </div>
+      <p class="school-idea">La filosofía es una racionalización progresiva de las concepciones religiosas implícitas en los mitos. El <em>logos</em> no niega el mito, sino que lo transforma en lenguaje conceptual. El impulso de buscar una unidad subyacente es el mismo en Hesíodo y en Tales.</p>
+      <div class="school-critique"><strong>Crítica recibida:</strong> Excesivamente teleológica. Tiende a ver la historia como un progreso inevitable hacia la razón occidental.</div>
+    </div>
+    <div class="school-card reveal">
+      <div class="school-accent"></div>
+      <h3 class="school-name">Crítico-Filológica</h3>
+      <p class="school-subtitle">El rigor de los fragmentos</p>
+      <div class="school-authors">
+        <span class="author-chip">Bernabé</span>
+        <span class="author-chip">Cherniss</span>
+      </div>
+      <p class="school-idea">Denuncia el anacronismo de interpretar a los presocráticos con categorías modernas o aristotélicas. Solo importa lo que los fragmentos dicen literalmente. Cualquier sistema interpretativo impuesto desde fuera es sospechoso y distorsionador.</p>
+      <div class="school-critique"><strong>Crítica recibida:</strong> El puro análisis filológico puede generar un atomismo que pierde de vista el sentido filosófico del conjunto.</div>
+    </div>
+    <div class="school-card reveal">
+      <div class="school-accent"></div>
+      <h3 class="school-name">Sociopolítica y Estructuralista</h3>
+      <p class="school-subtitle">El logos nace en la polis</p>
+      <div class="school-authors">
+        <span class="author-chip">Vernant</span>
+        <span class="author-chip">Vidal-Naquet</span>
+      </div>
+      <p class="school-idea">El cambio intelectual no puede explicarse sin el cambio social. La aparición del logos es inseparable del derecho escrito, la ley pública y la argumentación en el ágora. El pensamiento racional es, ante todo, un fenómeno político.</p>
+      <div class="school-critique"><strong>Crítica recibida:</strong> Tiende a reducir la filosofía a epifenómeno social, sin dar cuenta suficiente de la innovación conceptual intrínseca.</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════ TIMELINE ═══════════════════════════ -->
+<div id="timeline">
+<div class="inner">
+  <p class="section-label">06 — Evolución Histórica</p>
+  <h2 class="section-title">Cómo ha cambiado la interpretación</h2>
+  <p class="section-desc">Tres siglos de historiografía han transformado radicalmente nuestra comprensión del mismo fenómeno. Cada época lee a los griegos desde su propio presente.</p>
+
+  <div class="timeline-track">
+    <div class="timeline-line"></div>
+
+    <div class="timeline-item">
+      <div class="timeline-era">
+        <div class="timeline-era-label">XIX</div>
+        <div class="timeline-era-sub">Siglo XIX</div>
+      </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="timeline-content-title">El «Milagro Griego» y la ruptura absoluta</h3>
+        <p class="timeline-content-text">Domina la visión racionalista e iluminista: la filosofía griega fue una irrupción sin precedentes de la razón autónoma en un mundo de oscurantismo mítico. Los griegos inventaron el pensamiento científico de la nada.</p>
+        <div class="timeline-figures">
+          <span class="timeline-fig">Burnet</span>
+          <span class="timeline-fig">Zeller</span>
+          <span class="timeline-fig">Neohumanismo alemán</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-era">
+        <div class="timeline-era-label">XX</div>
+        <div class="timeline-era-sub">Siglo XX</div>
+      </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="timeline-content-title">Giro hacia la continuidad y lo irracional</h3>
+        <p class="timeline-content-text">Se descubre lo irracional en lo griego: los cultos dionisíacos, el orfismo, la dimensión religiosa de los presocráticos. El mito se reconoce como estructura lógica. La filosofía ya no es ruptura sino transformación de esa estructura.</p>
+        <div class="timeline-figures">
+          <span class="timeline-fig">Dodds</span>
+          <span class="timeline-fig">Cornford</span>
+          <span class="timeline-fig">Jaeger</span>
+          <span class="timeline-fig">Guthrie</span>
+          <span class="timeline-fig">Vernant</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-era">
+        <div class="timeline-era-label">XXI</div>
+        <div class="timeline-era-sub">Siglo XXI</div>
+      </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="timeline-content-title">Filología crítica, Oriente y deconstrucción</h3>
+        <p class="timeline-content-text">Énfasis en el rigor filológico: no imponer categorías posteriores. Se cuestiona la validez de la etiqueta «presocrática». Las fuentes orientales se estudian seriamente. Se busca el sentido original de los términos antes de su tecnificación aristotélica.</p>
+        <div class="timeline-figures">
+          <span class="timeline-fig">Bernabé</span>
+          <span class="timeline-fig">West</span>
+          <span class="timeline-fig">Burkert</span>
+          <span class="timeline-fig">Filología crítica</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════ CONTROVERSIA ═══════════════════════════ -->
+<section id="controversia" class="reveal">
+  <p class="section-label">07 — Textos en Controversia</p>
+  <h2 class="section-title">Casos abiertos de investigación</h2>
+  <p class="section-desc">Tres textos que la academia no ha logrado interpretar de forma unánime. Su ambigüedad es productiva: genera filosofía.</p>
+
+  <div class="controversy-grid">
+    <div class="controversy-card reveal">
+      <span class="controversy-status">Abierto</span>
+      <h3 class="controversy-title">El Proemio de Parménides</h3>
+      <div class="controversy-fragment">«Las yeguas que me llevan tan lejos como mi ánimo desea me condujeron, cuando me guiaron por el célebre camino de la diosa…»</div>
+      <p class="controversy-problem"><strong>El problema:</strong> Su lenguaje es de revelación mística y viaje iniciático. Sin embargo, lo que la diosa revela es lógica deductiva pura. ¿Es el marco mítico ornamental o hay una dimensión genuinamente religiosa en el origen de su filosofía?</p>
+      <p class="controversy-impact"><strong>Impacto filosófico:</strong> Si es ornamental, Parménides es el primer racionalista puro. Si es genuino, la lógica occidental nace dentro de una experiencia religiosa.</p>
+    </div>
+    <div class="controversy-card reveal">
+      <span class="controversy-status">Abierto</span>
+      <h3 class="controversy-title">Fragmento B1 de Heráclito</h3>
+      <div class="controversy-fragment">«Del logos este que es siempre resultan ignorantes los hombres tanto antes de oírlo como una vez que lo han oído…»</div>
+      <p class="controversy-problem"><strong>El problema:</strong> La ambigüedad gramatical de «este logos» («τοῦ δὲ λόγου τοῦδε») permite leer que Heráclito habla de su propio discurso o de una ley cósmica universal. El cambio de referente cambia toda su filosofía.</p>
+      <p class="controversy-impact"><strong>Impacto filosófico:</strong> Define si Heráclito es un filósofo del lenguaje o un metafísico cosmológico. Tiene consecuencias directas para Hegel, el estoicismo y la hermenéutica moderna.</p>
+    </div>
+    <div class="controversy-card reveal">
+      <span class="controversy-status">Abierto</span>
+      <h3 class="controversy-title">Las Doctrinas No Escritas de Platón</h3>
+      <div class="controversy-fragment">«Hay cosas sobre las que Platón nunca escribió y que reservaba para la enseñanza oral…» — según Aristóteles</div>
+      <p class="controversy-problem"><strong>El problema:</strong> Aristóteles alude a enseñanzas orales de Platón que no aparecen en los diálogos. ¿Son los diálogos la «punta del iceberg» de un sistema más complejo que incluía doctrina esotérica? ¿O es una invención aristotélica?</p>
+      <p class="controversy-impact"><strong>Impacto filosófico:</strong> Si existen, habría que reinterpretar todo el corpus platónico como pedagogía de superficie sobre una doctrina oculta de números y formas.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════ MITOS ═══════════════════════════ -->
+<div id="myths">
+<div class="inner">
+  <p class="section-label">08 — Malas Interpretaciones</p>
+  <h2 class="section-title">Mitos modernos sobre los griegos</h2>
+  <p class="section-desc">Errores comunes que distorsionan la comprensión del período, tanto en la divulgación como en la academia.</p>
+
+  <div class="myths-grid">
+
+    <div class="myth-card reveal">
+      <div class="myth-wrong">
+        <p class="myth-label">✕ Error frecuente</p>
+        <p class="myth-text">Tales, Anaxímenes o Anaxágoras fueron «proto-científicos» que intentaron hacer química o física sin los instrumentos modernos. Fallaron en su empresa.</p>
+      </div>
+      <div class="myth-right">
+        <p class="myth-label">✓ Comprensión académica</p>
+        <p class="myth-text">Eran metafísicos buscando la unidad del ser, no científicos fallidos. Preguntar «de qué está hecho todo» no es química: es ontología. El agua de Tales es un principio de unidad, no una fórmula molecular.</p>
+      </div>
+    </div>
+
+    <div class="myth-card reveal">
+      <div class="myth-wrong">
+        <p class="myth-label">✕ Error frecuente</p>
+        <p class="myth-text">El mito era una fantasía infantil, una narración primitiva sin rigor ni estructura. La filosofía lo «superó» porque era más inteligente.</p>
+      </div>
+      <div class="myth-right">
+        <p class="myth-label">✓ Comprensión académica</p>
+        <p class="myth-text">El mito era un sistema complejo de valores, cosmología y ética expresados a través de la narración. Antes del lenguaje abstracto, el mito hacía lo que luego haría la filosofía: dar sentido al cosmos y al lugar humano en él.</p>
+      </div>
+    </div>
+
+    <div class="myth-card reveal">
+      <div class="myth-wrong">
+        <p class="myth-label">✕ Error frecuente</p>
+        <p class="myth-text">Hubo un momento histórico preciso en que «nació la filosofía» y el mito quedó atrás para siempre. Una fecha, un texto, un hombre.</p>
+      </div>
+      <div class="myth-right">
+        <p class="myth-label">✓ Comprensión académica</p>
+        <p class="myth-text">La transición fue un proceso de siglos, no un evento. El mito y el logos coexistieron en los mismos textos, en los mismos autores. Parménides usa el lenguaje de la revelación divina para enseñar lógica deductiva.</p>
+      </div>
+    </div>
+
+    <div class="myth-card reveal">
+      <div class="myth-wrong">
+        <p class="myth-label">✕ Error frecuente</p>
+        <p class="myth-text">Los griegos inventaron la filosofía desde cero, sin influencias externas. El pensamiento racional fue un logro exclusivo de la cultura occidental.</p>
+      </div>
+      <div class="myth-right">
+        <p class="myth-label">✓ Comprensión académica</p>
+        <p class="myth-text">Los griegos jonios vivían en la frontera con el mundo persa y tenían contacto activo con cosmogonías babilonias y prácticas matemáticas egipcias. La síntesis griega fue creativa, no originaria en el vacío.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════ AUTORES ═══════════════════════════ -->
+<section id="autores" class="reveal">
+  <p class="section-label">09 — Autores Fundamentales</p>
+  <h2 class="section-title">Para profundizar en serio</h2>
+  <p class="section-desc">Cuatro figuras que definen el estado del arte. No se puede navegar la bibliografía sin conocerlos.</p>
+
+  <div class="authors-grid">
+    <div class="author-card reveal">
+      <div class="author-avatar">G</div>
+      <h3 class="author-name">W.K.C. Guthrie</h3>
+      <p class="author-dates">1906–1981</p>
+      <span class="author-role">Historiador de la filosofía</span>
+      <p class="author-bio">Su monumental <em>Historia de la Filosofía Griega</em> en seis volúmenes sigue siendo la referencia obligada para quien quiera comprender el panorama completo de la Antigüedad. Combina erudición filológica con claridad expositiva.</p>
+      <p class="author-contribution"><strong>Contribución clave:</strong> Reconstrucción histórica integral que integra contexto social, religioso y filosófico.</p>
+    </div>
+    <div class="author-card reveal">
+      <div class="author-avatar">J</div>
+      <h3 class="author-name">Werner Jaeger</h3>
+      <p class="author-dates">1888–1961</p>
+      <span class="author-role">Filólogo y filósofo</span>
+      <p class="author-bio">Su concepto de <em>Paideia</em> —la formación integral del ser humano griego— transformó la manera de entender la cultura griega. Sostuvo que la filosofía presocrática era, en esencia, una teología racionalizada.</p>
+      <p class="author-contribution"><strong>Contribución clave:</strong> Conectar la filosofía presocrática con la dimensión educativa y religiosa de la cultura griega.</p>
+    </div>
+    <div class="author-card reveal">
+      <div class="author-avatar">B</div>
+      <h3 class="author-name">Alberto Bernabé</h3>
+      <p class="author-dates">1945–</p>
+      <span class="author-role">Filólogo clásico</span>
+      <p class="author-bio">Máximo especialista en filología presocrática y en textos órficos. Ha editado críticamente los fragmentos de los presocráticos en español, y es el principal representante del enfoque filológico estricto en la academia hispanohablante.</p>
+      <p class="author-contribution"><strong>Contribución clave:</strong> Rigor filológico extremo y actualización crítica de los fragmentos presocráticos.</p>
+    </div>
+    <div class="author-card reveal">
+      <div class="author-avatar">R</div>
+      <h3 class="author-name">Giovanni Reale</h3>
+      <p class="author-dates">1931–2014</p>
+      <span class="author-role">Historiador y metafísico</span>
+      <p class="author-bio">Su <em>Historia de la Filosofía Antigua</em> es la síntesis más usada en las universidades de habla latina. Defiende la importancia de las doctrinas no escritas de Platón y une rigor histórico con sensibilidad filosófica.</p>
+      <p class="author-contribution"><strong>Contribución clave:</strong> Síntesis didáctica magistral y defensa de la centralidad de la metafísica en el pensamiento antiguo.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<footer>
+  <p>Una experiencia interactiva sobre <strong>Del Mito al Logos</strong></p>
+  <p style="margin-top:0.5rem; color: var(--text3); font-size: 0.75rem;">Basado en historiografía contemporánea de la filosofía antigua · Para uso educativo</p>
+</footer>
+
+<script>
+// ─── PROGRESS BAR ───
+window.addEventListener('scroll', () => {
+  const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progress-bar').style.width = scrolled + '%';
+});
+
+// ─── HERO CANVAS ───
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], animId;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function randomParticle() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 1.5 + 0.5,
+      alpha: Math.random() * 0.5 + 0.1
+    };
+  }
+
+  function init() {
+    resize();
+    particles = Array.from({length: 80}, randomParticle);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Draw connections
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 120) {
+          ctx.strokeStyle = `rgba(201,168,76,${0.15 * (1 - dist/120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw particles
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(201,168,76,${p.alpha})`;
+      ctx.fill();
+
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W;
+      if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H;
+      if (p.y > H) p.y = 0;
+    });
+
+    animId = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', () => { resize(); });
+  init();
+  draw();
+})();
+
+// ─── CONCEPT MAP ───
+(function() {
+  const svg = document.getElementById('map-svg');
+  const tooltip = document.getElementById('map-tooltip');
+  const map = document.getElementById('concept-map');
+
+  const nodes = [
+    { id: 'logos',  label: 'Logos', x: 0.5, y: 0.35, size: 28, color: '#c9a84c', info: 'Razón, discurso, ley. El principio de inteligibilidad del cosmos. En Heráclito designa tanto el discurso filosófico como la estructura racional del universo.' },
+    { id: 'mito',   label: 'Mito', x: 0.18, y: 0.35, size: 26, color: '#d4763b', info: 'Relato fundacional. No "fantasía", sino sistema complejo de valores, cosmología y ética expresado narrativamente. Matriz del logos, no su opuesto.' },
+    { id: 'arche',  label: 'Arché', x: 0.5, y: 0.7, size: 22, color: '#8491ff', info: 'Principio originario. Lo que subyace a todas las cosas y las explica. El agua (Tales), lo indefinido (Anaximandro), el fuego (Heráclito).' },
+    { id: 'physis', label: 'Physis', x: 0.75, y: 0.65, size: 20, color: '#4a9e7a', info: 'Naturaleza. No solo el mundo externo, sino el proceso de devenir, el surgir espontáneo. Los jonios buscan explicar la physis sin recurrir a voluntades divinas.' },
+    { id: 'polis',  label: 'Polis', x: 0.2, y: 0.65, size: 20, color: '#7a7a8c', info: 'Ciudad-estado griega. El espacio político donde nace la argumentación pública, la ley escrita y el debate racional. Condición social del logos.' },
+    { id: 'herac',  label: 'Heráclito', x: 0.72, y: 0.25, size: 18, color: '#e8c97a', info: 'c. 535-475 a.C. «Todo fluye» (panta rhei). El logos como ley del cambio universal. Sus fragmentos son los más debatidos de la filosofía antigua.' },
+    { id: 'parm',   label: 'Parménides', x: 0.3, y: 0.15, size: 18, color: '#e8c97a', info: 'c. 515-450 a.C. El Ser es uno, eterno e inmutable. El cambio es ilusión. Su poema combina el lenguaje de revelación mística con la lógica deductiva.' },
+    { id: 'arist',  label: 'Aristóteles', x: 0.82, y: 0.45, size: 18, color: '#e8c97a', info: '384-322 a.C. Principal fuente sobre los presocráticos. ¿Los reproduce fielmente o los convierte en «aristotélicos fallidos»? El debate central de la historiografía.' },
+    { id: 'oriente',label: 'Oriente', x: 0.08, y: 0.5, size: 16, color: '#6a6870', info: 'Babilonia, Egipto, Irán. Fuentes de cosmogonías previas que influyeron en el pensamiento jonio. La originalidad griega es una síntesis, no una creación ex nihilo.' },
+    { id: 'ruptura',label: 'Ruptura', x: 0.35, y: 0.82, size: 15, color: '#c45454', info: 'Visión del s. XIX: la filosofía como irrupción radical de la razón en el mundo mítico. Hoy ampliamente cuestionada como simplificación teleológica.' },
+    { id: 'cont',   label: 'Continuidad', x: 0.65, y: 0.82, size: 15, color: '#4a9e7a', info: 'Visión dominante desde el s. XX: mito y logos como etapas continuas del mismo impulso humano de dar sentido al cosmos.' },
+  ];
+
+  const edges = [
+    ['logos','mito'], ['logos','arche'], ['logos','herac'],
+    ['mito','polis'], ['mito','oriente'], ['mito','parm'],
+    ['arche','physis'], ['arche','herac'], ['arche','parm'],
+    ['polis','logos'], ['herac','logos'], ['herac','physis'],
+    ['parm','logos'], ['arist','logos'], ['arist','arche'],
+    ['ruptura','mito'], ['ruptura','logos'], ['cont','mito'], ['cont','logos'],
+    ['oriente','arche'],
+  ];
+
+  let W = 0, H = 0;
+  const getX = n => n.x * W;
+  const getY = n => n.y * H;
+
+  function render() {
+    W = map.clientWidth; H = map.clientHeight;
+    svg.innerHTML = '';
+
+    // Draw edges
+    edges.forEach(([a, b]) => {
+      const na = nodes.find(n => n.id === a);
+      const nb = nodes.find(n => n.id === b);
+      if (!na || !nb) return;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', getX(na)); line.setAttribute('y1', getY(na));
+      line.setAttribute('x2', getX(nb)); line.setAttribute('y2', getY(nb));
+      line.setAttribute('stroke', 'rgba(255,255,255,0.07)');
+      line.setAttribute('stroke-width', '1');
+      line.dataset.a = a; line.dataset.b = b;
+      svg.appendChild(line);
+    });
+
+    // Draw nodes
+    nodes.forEach(n => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.style.cursor = 'pointer';
+
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', getX(n)); circle.setAttribute('cy', getY(n));
+      circle.setAttribute('r', n.size);
+      circle.setAttribute('fill', n.color + '22');
+      circle.setAttribute('stroke', n.color);
+      circle.setAttribute('stroke-width', '1.5');
+      circle.style.transition = 'r 0.2s';
+
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      text.setAttribute('x', getX(n)); text.setAttribute('y', getY(n) + n.size + 14);
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('fill', n.color);
+      text.setAttribute('font-size', '11');
+      text.setAttribute('font-family', 'DM Mono, monospace');
+      text.textContent = n.label;
+
+      const label2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label2.setAttribute('x', getX(n)); label2.setAttribute('y', getY(n) + 4);
+      label2.setAttribute('text-anchor', 'middle');
+      label2.setAttribute('fill', n.color);
+      label2.setAttribute('font-size', '10');
+      label2.setAttribute('font-family', 'DM Sans, sans-serif');
+      label2.setAttribute('font-weight', '500');
+      label2.textContent = n.label.substring(0, 2);
+
+      g.appendChild(circle); g.appendChild(text);
+      svg.appendChild(g);
+
+      g.addEventListener('mouseenter', (e) => {
+        circle.setAttribute('fill', n.color + '44');
+        // Highlight connected edges
+        svg.querySelectorAll('line').forEach(l => {
+          if (l.dataset.a === n.id || l.dataset.b === n.id) {
+            l.setAttribute('stroke', n.color + '66');
+            l.setAttribute('stroke-width', '2');
+          }
+        });
+        tooltip.innerHTML = `<strong>${n.label}</strong>${n.info}`;
+        tooltip.style.opacity = '1';
+        positionTooltip(e);
+      });
+      g.addEventListener('mousemove', positionTooltip);
+      g.addEventListener('mouseleave', () => {
+        circle.setAttribute('fill', n.color + '22');
+        svg.querySelectorAll('line').forEach(l => {
+          l.setAttribute('stroke', 'rgba(255,255,255,0.07)');
+          l.setAttribute('stroke-width', '1');
+        });
+        tooltip.style.opacity = '0';
+      });
+    });
+  }
+
+  function positionTooltip(e) {
+    const rect = map.getBoundingClientRect();
+    let x = e.clientX - rect.left + 12;
+    let y = e.clientY - rect.top + 12;
+    if (x + 230 > W) x = x - 244;
+    if (y + 100 > H) y = y - 80;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top = y + 'px';
+  }
+
+  render();
+  window.addEventListener('resize', render);
+})();
+
+// ─── DEBATES TOGGLE ───
+function toggleDebate(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.debate-chevron');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.debate-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.debate-chevron').forEach(c => c.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('open');
+    chevron.classList.add('open');
+  }
+}
+
+// ─── INTERSECTION OBSERVER ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.classList.contains('timeline-item')) {
+        observer.unobserve(e.target);
+      }
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
